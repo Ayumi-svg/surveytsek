@@ -5,6 +5,8 @@
 A Python library for automated survey response
 validation and data quality assessment.
 
+(will finish writing this README once everything is settleddd..)
+
 ## Overview
 
 ## Features

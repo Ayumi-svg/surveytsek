@@ -8,11 +8,12 @@
 
 """Define a consistent record for a survey validation problem."""
 
+
 class ValidationIssue:
     """Describe one issue detected by a validation check.
 
-    row_number is the affected row position (zero-based by convention).
-    The team should agree on the row-number convention before integration.
+    row_number represents the affected survey row using
+    1-based numbering. The first survey response is row 1.
     """
 
     def __init__(
@@ -24,12 +25,21 @@ class ValidationIssue:
     ):
         if not isinstance(check_type, str):
             raise TypeError("check_type must be a string")
+
         if not isinstance(row_number, int) or isinstance(row_number, bool):
             raise TypeError("row_number must be an integer")
-        if not isinstance(columns, list) or not all(isinstance(c, str) for c in columns):
+
+        if row_number < 1:
+            raise ValueError("row_number must be 1 or greater")
+
+        if not isinstance(columns, list) or not all(
+            isinstance(column, str) for column in columns
+        ):
             raise TypeError("columns must be a list of strings")
+
         if not isinstance(message, str):
             raise TypeError("message must be a string")
+
         self.check_type = check_type
         self.row_number = row_number
         self.columns = columns.copy()
@@ -37,6 +47,7 @@ class ValidationIssue:
 
     def __str__(self) -> str:
         column_names = ", ".join(self.columns) if self.columns else "N/A"
+
         return (
             f"{self.check_type} at row {self.row_number} "
             f"(columns: {column_names}): {self.message}"

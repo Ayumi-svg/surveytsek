@@ -33,6 +33,11 @@ class DuplicateResponseCheck(BaseCheck):
             raise ValueError("key_columns must be a non-empty list of column names")
         self._key_columns = list(key_columns)
 
+    @property
+    def key_columns(self) -> list[str]:
+        """Return a copy of the columns used to identify duplicate responses."""
+        return list(self._key_columns)
+
     def validate(self, dataset: SurveyDataset) -> list[ValidationIssue]:
         """Return one issue for every record that shares its key with another.
     

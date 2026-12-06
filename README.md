@@ -12,12 +12,17 @@ The library focuses on detecting and reporting issues while preserving the origi
 
 ## Features
 
-(1) **Missing Value Detection** – Identifies unanswered questions, empty cells, and whitespace-only responses.
-(2) **Duplicate Response Detection** – Identifies repeated responses based on selected respondent identifiers or key columns.
-(3) **Rating Range Validation** – Checks whether numerical ratings fall within a specified range and follow configured decimal rules.
-(4) **Allowed Choice Validation** – Identifies categorical responses that do not match the permitted choices.
-(5) **Audit Report Generation** – Summarizes detected issues and provides details about affected rows and columns.
-(6) **Dataset Preservation** – Keeps the original survey data unchanged during validation.
+**(1) Missing Value Detection** – Identifies unanswered questions, empty cells, and whitespace-only responses.
+
+**(2) Duplicate Response Detection** – Identifies repeated responses based on selected respondent identifiers or key columns.
+
+**(3) Rating Range Validation** – Checks whether numerical ratings fall within a specified range and follow configured decimal rules.
+
+**(4) Allowed Choice Validation** – Identifies categorical responses that do not match the permitted choices.
+
+**(5) Audit Report Generation** – Summarizes detected issues and provides details about affected rows and columns.
+
+**(6) Dataset Preservation** – Keeps the original survey data unchanged during validation.
 
 ## Object-Oriented Design
 

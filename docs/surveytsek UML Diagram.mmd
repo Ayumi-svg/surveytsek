@@ -1,0 +1,73 @@
+
+classDiagram
+direction TB
+
+class SurveyAuditor {
+    -_checks: List~BaseCheck~
+    +add_check(check: BaseCheck): None
+    +run_audit(dataset: SurveyDataset): AuditReport
+}
+
+class BaseCheck {
+    <<abstract>>
+    +validate(dataset: SurveyDataset): List~ValidationIssue~
+}
+
+class SurveyDataset {
+    -_data: DataFrame
+    +get_data(): DataFrame
+    +get_columns(): List~str~
+    +__len__(): int
+}
+
+class AuditReport {
+    -_issues: List~ValidationIssue~
+    -_total_rows: int
+    -_checks_run: int
+    +get_issue_count(): int
+    +get_summary(): str
+    +__repr__(): str
+}
+
+class ValidationIssue {
+    +check_type: str
+    +row_number: int
+    +columns: List~str~
+    +message: str
+    +__str__(): str
+}
+
+class MissingValueCheck {
+    -_columns: List~str~
+    +validate(dataset: SurveyDataset): List~ValidationIssue~
+}
+
+class DuplicateResponseCheck {
+    -_key_columns: List~str~
+    +validate(dataset: SurveyDataset): List~ValidationIssue~
+}
+
+class RatingRangeCheck {
+    -column: str
+    -min_value: float
+    -max_value: float
+    -allow_decimals: bool
+    +validate(dataset: SurveyDataset): List~ValidationIssue~
+}
+
+class AllowedChoiceCheck {
+    -column: str
+    -allowed_values: Set~Any~
+    -case_sensitive: bool
+    +validate(dataset: SurveyDataset): List~ValidationIssue~
+}
+
+BaseCheck <|-- MissingValueCheck
+BaseCheck <|-- DuplicateResponseCheck
+BaseCheck <|-- RatingRangeCheck
+BaseCheck <|-- AllowedChoiceCheck
+
+SurveyAuditor "1" o-- "0..*" BaseCheck : manages
+SurveyAuditor ..> SurveyDataset : audits
+SurveyAuditor ..> AuditReport : creates
+AuditReport "1" *-- "0..*" ValidationIssue : contains

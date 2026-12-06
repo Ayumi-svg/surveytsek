@@ -1,2 +1,2 @@
-# Dani i-lists tanan external Python dependencies required to run surveytsek.
-# Ayaw pag-add og unnecessary dependencies.
+# SurveyTsek's required dependencies
+pandas>=1.5

@@ -5,9 +5,6 @@
 
 
 
-
-
-
 """Unit tests for AllowedChoiceCheck."""
 
 import unittest

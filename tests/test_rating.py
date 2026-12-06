@@ -7,7 +7,6 @@
 
 
 
-
 """Unit tests for RatingRangeCheck."""
 
 import unittest

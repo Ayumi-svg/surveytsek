@@ -7,7 +7,6 @@
 # Notes: Inherit from BaseCheck. Ayaw i-hardcode ang 1-5
 # kay different surveys may use different rating scales.
 
-
 """Rating range validation check for SurveyTsek."""
 
 import pandas as pd

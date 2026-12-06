@@ -8,6 +8,7 @@
 
 
 
+
 """Allowed choice validation check for SurveyTsek."""
 
 import pandas as pd

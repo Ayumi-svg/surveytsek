@@ -4,8 +4,6 @@
 
 Instead of automatically modifying the original dataset, SurveyTsek generates an audit report that allows users to review detected issues before deciding what corrections are necessary.
 
-(will finish writing this README once everything is settleddd..)
-
 ## Overview
 
 SurveyTsek was developed as a practical tool for students, researchers, and other users who work with survey data. It provides reusable validation checks that help identify potential data quality problems before conducting further analysis.

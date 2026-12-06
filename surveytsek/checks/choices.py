@@ -6,9 +6,6 @@
 # - Generate appropriate validation issues.
 # Notes: Inherit from BaseCheck. Allow configurable answer choices depending on the survey.
 
-
-
-
 """Allowed choice validation check for SurveyTsek."""
 
 import pandas as pd

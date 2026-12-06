@@ -164,6 +164,12 @@ To run all unit tests:
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
+To run an individual test file (let's say, for test_missing.py):
+
+```bash
+python -m unittest discover -s tests -p "test_missing.py" -v
+```
+
 ## Contributors
 
 | Member | Role and Contributions |

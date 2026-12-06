@@ -1,22 +1,20 @@
-<!-- Author: Love Odarve (Project Leader), pero pwede ramo mag add pud sa README if gusto ninyo -->
-
 # SurveyTsek
 
-**SurveyTsek** is an object-oriented Python library designed for survey data validation and quality auditing. It identifies common data quality issues in survey datasets, including missing responses, duplicate entries, invalid rating values, and answers outside permitted choices.
+**SurveyTsek** is an object-oriented Python library for survey data validation and quality auditing. It helps identify common data quality issues, such as missing responses, duplicate entries, invalid ratings, and answers outside permitted choices.
 
-Instead of automatically modifying the original dataset, SurveyTsek generates an audit report that allows users to review detected issues before deciding what corrections or data-cleaning procedures are necessary.
+Instead of automatically modifying the original dataset, SurveyTsek generates an audit report that allows users to review detected issues before deciding what corrections are necessary.
 
-## Project Overview
+## Overview
 
-SurveyTsek was developed to provide a practical and reusable tool for checking survey responses before they are used for statistical analysis, research, or other data-related activities.
+SurveyTsek was developed as a practical tool for students, researchers, and other users who work with survey data. It provides reusable validation checks that help identify potential data quality problems before conducting further analysis.
 
-It is intended for Data Science students, researchers, and other users who regularly work with survey datasets. The library uses object-oriented programming to organize its validation checks and reporting processes.
+The library focuses on detecting and reporting issues while preserving the original survey dataset.
 
 ## Features
 
 - **Missing Value Detection** – Identifies unanswered questions, empty cells, and whitespace-only responses.
-- **Duplicate Response Detection** – Identifies repeated survey records based on selected respondent identifiers or key columns.
-- **Rating Range Validation** – Checks whether numerical ratings fall within a specified range and follow the configured decimal rules.
+- **Duplicate Response Detection** – Identifies repeated responses based on selected respondent identifiers or key columns.
+- **Rating Range Validation** – Checks whether numerical ratings fall within a specified range and follow configured decimal rules.
 - **Allowed Choice Validation** – Identifies categorical responses that do not match the permitted choices.
 - **Audit Report Generation** – Summarizes detected issues and provides details about affected rows and columns.
 - **Dataset Preservation** – Keeps the original survey data unchanged during validation.
@@ -25,14 +23,14 @@ It is intended for Data Science students, researchers, and other users who regul
 
 SurveyTsek applies the following object-oriented programming principles:
 
-- **Encapsulation** – The `SurveyDataset` class maintains a protected copy of the original dataset and provides controlled access to its data.
-- **Abstraction** – The abstract `BaseCheck` class establishes a common validation interface for all checking classes.
-- **Inheritance** – The four validation classes inherit from `BaseCheck`.
-- **Polymorphism** – The `SurveyAuditor` executes different validation checks through their shared `validate()` method.
+- **Encapsulation** – Protects the stored survey dataset through controlled access and independent copies.
+- **Abstraction** – Uses the abstract `BaseCheck` class to establish a common validation interface.
+- **Inheritance** – Allows the four validation classes to inherit from `BaseCheck`.
+- **Polymorphism** – Enables `SurveyAuditor` to execute different validation checks through their shared `validate()` method.
 
 ## UML Class Diagram
 
-The following diagram presents the class structure and relationships of SurveyTsek, including its main components, validation classes, and reporting process.
+The UML class diagram illustrates the structure of SurveyTsek, including its main classes, inheritance relationships, and interactions between the auditor, validation checks, dataset, and audit report.
 
 ![SurveyTsek UML Class Diagram](docs/surveytsek%20UML%20Diagram.png)
 
@@ -60,7 +58,8 @@ SurveyTsek/
 │   └── sample_survey.csv
 │
 ├── docs/
-│   └── surveytsek UML Diagram.png
+│   ├── surveytsek UML Diagram.png
+│   └── surveytsek UML Diagram.mmd
 │
 ├── tests/
 │   ├── test_auditor.py
@@ -106,58 +105,41 @@ pip install -e .
 
 ## Basic Usage
 
-The following example demonstrates how to load a survey dataset, register validation checks, and generate an audit report.
+The following example demonstrates how to load a survey dataset, initialize the auditor, register a validation check, and generate an audit report.
 
 ```python
 import pandas as pd
 
-from surveytsek import SurveyAuditor, SurveyDataset
-from surveytsek.checks import (
-    MissingValueCheck,
-    DuplicateResponseCheck,
-    RatingRangeCheck,
-    AllowedChoiceCheck,
-)
+from surveytsek import SurveyDataset, SurveyAuditor
+from surveytsek.checks import MissingValueCheck
 
 # Load the survey dataset.
 data = pd.read_csv("examples/sample_survey.csv")
 dataset = SurveyDataset(data)
 
-# Initialize the auditor.
+# Initialize the auditor and register a check.
 auditor = SurveyAuditor()
+auditor.add_check(MissingValueCheck(["overall_satisfaction"]))
 
-# Register the validation checks.
-auditor.add_check(MissingValueCheck([
-    "overall_satisfaction",
-    "would_recommend",
-    "preferred_learning_mode"
-]))
-
-auditor.add_check(DuplicateResponseCheck(["respondent_id"]))
-
-auditor.add_check(RatingRangeCheck(
-    "overall_satisfaction",
-    min_value=1,
-    max_value=5,
-    allow_decimals=False
-))
-
-auditor.add_check(AllowedChoiceCheck(
-    "would_recommend",
-    ["Yes", "No", "Maybe"],
-    case_sensitive=False
-))
-
-# Run the audit and display the report.
+# Run the audit and display the results.
 report = auditor.run_audit(dataset)
 print(report.get_summary())
 ```
 
+For a demonstration of all four available validation checks, see `demo.py`.
+
 ## Sample Dataset and Demonstration
 
-SurveyTsek includes a sample dataset named `sample_survey.csv`, containing 24 fictional responses from a Student Learning Experience and Course Feedback Survey.
+SurveyTsek includes a sample dataset named `sample_survey.csv`, containing 24 fictional responses from a **Student Learning Experience and Course Feedback Survey**.
 
-The dataset includes intentional data quality issues to demonstrate the library's four validation checks.
+The dataset represents a university feedback survey about students' course satisfaction, recommendation preferences, and preferred learning modes.
+
+It includes intentional data quality issues to demonstrate the library's validation capabilities, such as:
+
+- Missing or unanswered responses
+- Duplicate respondent identifiers
+- Ratings outside the permitted range
+- Invalid categorical choices
 
 To run the demonstration:
 
@@ -165,30 +147,26 @@ To run the demonstration:
 python demo.py
 ```
 
-The script loads the sample survey, executes all four validation checks, and displays the generated audit report.
+The script loads the sample dataset, executes all four validation checks, and displays the generated audit report.
 
 ## Testing
 
-SurveyTsek uses Python's built-in `unittest` framework for its unit tests.
+SurveyTsek uses Python's built-in `unittest` framework for testing its classes and validation functionality.
 
-To run all tests:
+To run all unit tests:
 
 ```bash
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-To run an individual test file:
-
-```bash
-python -m unittest discover -s tests -p "test_missing.py" -v
-```
-
 ## Contributors
 
-- **Love Odarve** – Project Leader; SurveyAuditor implementation, integration, and package configuration.
-- **Aria Deligero** – SurveyDataset, ValidationIssue, and AuditReport implementation.
-- **Ashley Vallejos** – BaseCheck, MissingValueCheck, and DuplicateResponseCheck implementation.
-- **Patrick Cagampang** – RatingRangeCheck and AllowedChoiceCheck implementation.
+| Member | Role and Contributions |
+|---|---|
+| **Love Odarve** | Project Leader; `SurveyAuditor`, integration, and package configuration |
+| **Aria Deligero** | `SurveyDataset`, `ValidationIssue`, and `AuditReport` |
+| **Ashley Vallejos** | `BaseCheck`, `MissingValueCheck`, and `DuplicateResponseCheck` |
+| **Patrick Cagampang** | `RatingRangeCheck` and `AllowedChoiceCheck` |
 
 ## License
 

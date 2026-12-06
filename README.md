@@ -169,6 +169,20 @@ To run an individual test file (let's say, for test_missing.py):
 ```bash
 python -m unittest discover -s tests -p "test_missing.py" -v
 ```
+## Development Workflow
+
+SurveyTsek uses a Git branching workflow consisting of two main shared branches and four individual development branches.
+
+### Branch Structure
+
+| Branch | Assigned Member | Purpose |
+|---|---|---|
+| `main` | All contributors | Contains the stable and reviewed version of the project. |
+| `develop` | Project Leader | Serves as the central integration branch for combining, testing, and reviewing contributions before release. |
+| `aria-dataset-report` | Deligero | Development of dataset management, validation issues, and audit report components. |
+| `ashley-validation` | Vallejos | Development of the base validation interface, missing value detection, and duplicate response detection. |
+| `patrick-rating-choices-v2` | Cagampang | Development of rating range and allowed choice validation. |
+| `love-auditor` | Odarve | Development of the SurveyAuditor class, package integration, and related project components. |
 
 ## Contributors
 

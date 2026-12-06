@@ -82,6 +82,14 @@ class TestMissingValueCheck(unittest.TestCase):
         check.columns.append("hacked")
         self.assertEqual(check.columns, ["rating"])
 
+    def test_row_numbers_ignore_custom_dataframe_indices(self):
+        """Row numbers count records from 1, whatever labels the DataFrame uses."""
+        for index in ([50, 10, 99], ["a", "b", "c"], [0, 0, 0]):
+            with self.subTest(index=index):
+                table = pd.DataFrame({"rating": [4, None, 5]}, index=index)
+                issues = MissingValueCheck(["rating"]).validate(SurveyDataset(table))
+                self.assertEqual([issue.row_number for issue in issues], [2])
+
     def test_validate_does_not_change_the_dataset(self):
         """A check only reports problems. It must never edit the survey data."""
         table = pd.DataFrame({"rating": [4, None, 5]})

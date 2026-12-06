@@ -92,6 +92,16 @@ class TestDuplicateResponseCheck(unittest.TestCase):
         check.key_columns.append("hacked")
         self.assertEqual(check.key_columns, ["respondent_id"])
 
+    def test_row_numbers_ignore_custom_dataframe_indices(self):
+        """Row numbers count records from 1, whatever labels the DataFrame uses."""
+        for index in ([50, 10, 99, 7], ["a", "b", "c", "d"], [0, 0, 0, 0]):
+            with self.subTest(index=index):
+                table = pd.DataFrame(
+                    {"respondent_id": [101, 102, 103, 103]}, index=index)
+                issues = DuplicateResponseCheck(["respondent_id"]).validate(
+                    SurveyDataset(table))
+                self.assertEqual([issue.row_number for issue in issues], [3, 4])
+
     def test_validate_does_not_change_the_dataset(self):
         """A check only reports problems. It must never edit the survey data."""
         table = pd.DataFrame({"respondent_id": [103, 103, 104]})

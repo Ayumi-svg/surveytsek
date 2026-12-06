@@ -70,4 +70,3 @@ class DuplicateResponseCheck(BaseCheck):
 
         issues.sort(key=lambda issue: issue.row_number)
         return issues
-

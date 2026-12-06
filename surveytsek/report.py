@@ -1,3 +1,4 @@
+
 # Author: Aria Deligero
 # Purpose: Organizes and presents survey audit results.
 # Responsibility:
@@ -22,6 +23,7 @@ class AuditReport:
         total_rows: int,
         checks_run: int,
     ):
+        """Initialize the report with detected issues and audit statistics."""
         if not isinstance(issues, list) or not all(
             isinstance(issue, ValidationIssue) for issue in issues
         ):
@@ -60,6 +62,7 @@ class AuditReport:
         return "\n".join(lines)
 
     def __repr__(self) -> str:
+        """Return a concise representation of the report and its statistics."""
         return (
             f"AuditReport(issues={self.get_issue_count()}, "
             f"total_rows={self._total_rows}, checks_run={self._checks_run})"

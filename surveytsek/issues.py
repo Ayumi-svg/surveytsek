@@ -23,6 +23,7 @@ class ValidationIssue:
         columns: list[str],
         message: str,
     ):
+        """Initialize a validation issue with its type, row, columns, and message."""
         if not isinstance(check_type, str):
             raise TypeError("check_type must be a string")
 
@@ -46,6 +47,7 @@ class ValidationIssue:
         self.message = message
 
     def __str__(self) -> str:
+        """Return a readable description of the validation issue."""
         column_names = ", ".join(self.columns) if self.columns else "N/A"
 
         return (

@@ -15,6 +15,7 @@ class SurveyDataset:
     """Hold an independent copy of a pandas survey DataFrame."""
 
     def __init__(self, data: pd.DataFrame):
+        """Initialize the dataset with a protected copy of the input DataFrame."""
         if not isinstance(data, pd.DataFrame):
             raise TypeError("data must be a pandas DataFrame")
         self._data = data.copy(deep=True)

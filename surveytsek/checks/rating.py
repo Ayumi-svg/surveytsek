@@ -6,60 +6,46 @@
 # - Generate appropriate validation issues.
 # Notes: Inherit from BaseCheck. Ayaw i-hardcode ang 1-5
 # kay different surveys may use different rating scales.
+
+
+"""Rating range validation check for SurveyTsek."""
+
 import pandas as pd
 
-try:
-    from surveytsek.dataset import SurveyDataset
-except ImportError:
-    class SurveyDataset:
-        def __init__(self, df):
-            self.df = df
+from surveytsek.checks.base import BaseCheck
+from surveytsek.dataset import SurveyDataset
+from surveytsek.issues import ValidationIssue
 
 
-try:
-    from surveytsek.issues import ValidationIssue
-except ImportError:
-    class ValidationIssue:
-        def __init__(self, check_type, row_number, columns, message):
-            self.check_type = check_type
-            self.row_number = row_number
-            self.columns = columns
-            self.message = message
+class RatingRangeCheck(BaseCheck):
+    """Validates that non-missing numeric ratings fall within [min_value, max_value]."""
 
-        def __repr__(self):
-            return (
-                f"ValidationIssue(check_type={self.check_type!r}, "
-                f"row_number={self.row_number!r}, columns={self.columns!r}, "
-                f"message={self.message!r})"
-            )
-
-
-try:
-    from surveytsek.checks.base import BaseCheck
-except ImportError:
-    class BaseCheck:
-        def validate(self, dataset):
-            raise NotImplementedError
-
-
-class RatingCheck(BaseCheck):
-    CHECK_TYPE = "rating_out_of_range"
+    CHECK_TYPE = "rating_range"
 
     def __init__(
         self,
         column: str,
-        min_rating: float,
-        max_rating: float,
+        min_value: float,
+        max_value: float,
         allow_decimals: bool = True,
-    ):
-        if min_rating > max_rating:
-            raise ValueError("min_rating cannot be greater than max_rating.")
+    ) -> None:
+        """Initialize the rating range check.
+
+        Args:
+            column: Name of the target rating column.
+            min_value: Minimum allowed rating (inclusive).
+            max_value: Maximum allowed rating (inclusive).
+            allow_decimals: Whether decimal ratings are permitted.
+        """
+        if min_value > max_value:
+            raise ValueError("min_value cannot be greater than max_value.")
         self.column = column
-        self.min_rating = min_rating
-        self.max_rating = max_rating
+        self.min_value = min_value
+        self.max_value = max_value
         self.allow_decimals = allow_decimals
 
     def _parse_numeric(self, value) -> float | None:
+        """Parse a rating value into a float if valid, otherwise return None."""
         if isinstance(value, bool):
             return None
         try:
@@ -76,22 +62,33 @@ class RatingCheck(BaseCheck):
         return num
 
     def validate(self, dataset: SurveyDataset) -> list[ValidationIssue]:
-        issues: list[ValidationIssue] = []
-        df = getattr(dataset, "df", getattr(dataset, "data", None))
-        if df is None or self.column not in df.columns:
-            return issues
+        """Validate ratings in the target column using 1-based row positions.
 
-        for idx, value in df[self.column].items():
+        Args:
+            dataset: SurveyDataset instance containing survey records.
+
+        Returns:
+            List of ValidationIssue objects for invalid or out-of-range ratings.
+
+        Raises:
+            ValueError: If the target column does not exist in the dataset.
+        """
+        issues: list[ValidationIssue] = []
+        df = dataset.get_data()
+
+        if self.column not in df.columns:
+            raise ValueError(f"Column '{self.column}' does not exist in dataset.")
+
+        for pos, value in enumerate(df[self.column].tolist(), start=1):
             if pd.isna(value):
                 continue
 
-            row_num = int(idx) + 1 if isinstance(idx, (int, float)) else idx
             num_val = self._parse_numeric(value)
             if num_val is None:
                 issues.append(
                     ValidationIssue(
                         check_type=self.CHECK_TYPE,
-                        row_number=row_num,
+                        row_number=pos,
                         columns=[self.column],
                         message=(
                             f"Value '{value}' in column '{self.column}' is not a valid "
@@ -101,15 +98,15 @@ class RatingCheck(BaseCheck):
                 )
                 continue
 
-            if num_val < self.min_rating or num_val > self.max_rating:
+            if num_val < self.min_value or num_val > self.max_value:
                 issues.append(
                     ValidationIssue(
                         check_type=self.CHECK_TYPE,
-                        row_number=row_num,
+                        row_number=pos,
                         columns=[self.column],
                         message=(
                             f"Rating {value} in column '{self.column}' is outside allowed range "
-                            f"[{self.min_rating}, {self.max_rating}]."
+                            f"[{self.min_value}, {self.max_value}]."
                         ),
                     )
                 )

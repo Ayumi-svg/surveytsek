@@ -21,7 +21,7 @@ class ValidationIssue:
         check_type: str,
         row_number: int,
         columns: list[str],
-        message: str,python -m unittest discover -s tests -p "test_dataset.py" -v
+        message: str,
     ):
         """Initialize a validation issue with its type, row, columns, and message."""
         if not isinstance(check_type, str):

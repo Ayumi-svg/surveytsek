@@ -35,8 +35,6 @@ SurveyTsek applies the following object-oriented programming principles:
 
 ## UML Class Diagram
 
-The UML class diagram illustrates the structure of SurveyTsek, including its main classes, inheritance relationships, and interactions between the auditor, validation checks, dataset, and audit report.
-
 ![SurveyTsek UML Class Diagram](docs/surveytsek%20UML%20Diagram.png)
 
 ## Project Structure

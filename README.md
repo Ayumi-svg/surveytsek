@@ -28,7 +28,7 @@ The library focuses on detecting and reporting issues while preserving the origi
 
 SurveyTsek applies the following object-oriented programming principles:
 
-- **Encapsulation** – Protects the stored survey dataset through controlled access and independent copies.
+- **Encapsulation** – Protects the stored survey dataset through controlled access and independent copies. MissingValueCheck and DuplicateResponseCheck keep their settings private and expose them through read-only properties (columns, key_columns) that return copies.
 - **Abstraction** – Uses the abstract `BaseCheck` class to establish a common validation interface.
 - **Inheritance** – Allows the four validation classes to inherit from `BaseCheck`.
 - **Polymorphism** – Enables `SurveyAuditor` to execute different validation checks through their shared `validate()` method.

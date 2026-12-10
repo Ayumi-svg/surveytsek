@@ -6,6 +6,8 @@
 
 import re
 
+import pandas as pd
+
 from surveytsek.checks.base import BaseCheck
 from surveytsek.dataset import SurveyDataset
 from surveytsek.issues import ValidationIssue
@@ -57,6 +59,15 @@ class PatternFormatCheck(BaseCheck):
         return self._regex.pattern
 
     @staticmethod
+    def _is_missing(value) -> bool:
+        """Return True if the value is NaN/None, or text that is empty or only spaces."""
+        if not pd.api.types.is_scalar(value):
+            return False
+        if pd.isna(value):
+            return True
+        return isinstance(value, str) and value.strip() == ""
+
+    @staticmethod
     def _to_text(value) -> str:
         """Turn an answer into text. A whole-number float like 101.0 becomes '101'."""
         if isinstance(value, float) and value.is_integer():
@@ -69,7 +80,8 @@ class PatternFormatCheck(BaseCheck):
         Raises ValueError if the column is not in the dataset.
         """
         data = dataset.get_data()
-        self._require_columns(data, [self._column])
+        if self._column not in data.columns:
+            raise ValueError(f"column not found in dataset: '{self._column}'")
 
         issues = []
         for row_number, value in enumerate(data[self._column].tolist(), start=1):

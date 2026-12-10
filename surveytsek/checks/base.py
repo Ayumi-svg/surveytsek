@@ -15,7 +15,8 @@ from surveytsek.issues import ValidationIssue
 
 
 class BaseCheck(ABC):
-    """The shared blueprint of every check (missing, duplicates, rating, choices).
+    """The shared blueprint of every check (missing, duplicates, rating, choices, conditional consistency, 
+    and pattern format).
 
     It only says that every check must have a validate() method. That way the
     auditor can run any check the same way, even without knowing which one it is.

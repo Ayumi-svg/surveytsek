@@ -103,3 +103,54 @@ class ConditionalConsistencyCheck(BaseCheck):
     def _normalise(self, rule: dict) -> dict:
         """Return the rule with every answer made ready for comparing."""
         return {column: [self._norm(v) for v in values] for column, values in rule.items()}
+
+    # ---- behaviour ----
+    def validate(self, dataset: SurveyDataset) -> list[ValidationIssue]:
+        """Report every answer that contradicts the rule, in row order.
+
+        One issue is created for each contradicting column in each row.
+        Raises ValueError if a column used in the rule is not in the dataset.
+        """
+        data = dataset.get_data()
+        every_column = list(self._condition) + list(self._forbidden) + list(self._required)
+        self._require_columns(data, every_column)
+
+        issues = []
+        for row_number, row in enumerate(data.to_dict("records"), start=1):
+            if not self._rule_applies(row):
+                continue
+            condition_text = ", ".join(f"{c}='{row[c]}'" for c in self._condition)
+
+            for column, banned in self._forbidden_match.items():
+                value = row[column]
+                if not self._is_missing(value) and self._norm(value) in banned:
+                    issues.append(self._make_issue(
+                        row_number, column,
+                        f"Inconsistent answers: {condition_text}, "
+                        f"but {column}='{value}' is not allowed"))
+
+            for column, allowed in self._required_match.items():
+                value = row[column]
+                if not self._is_missing(value) and self._norm(value) not in allowed:
+                    issues.append(self._make_issue(
+                        row_number, column,
+                        f"Inconsistent answers: {condition_text}, but {column}='{value}' "
+                        f"is not one of {self._required[column]}"))
+        return issues
+
+    def _rule_applies(self, row: dict) -> bool:
+        """True if every condition column holds one of its trigger answers."""
+        for column, triggers in self._condition_match.items():
+            value = row[column]
+            if self._is_missing(value) or self._norm(value) not in triggers:
+                return False
+        return True
+
+    def _make_issue(self, row_number: int, column: str, message: str) -> ValidationIssue:
+        """Build the issue, listing the condition columns plus the contradicting one."""
+        return ValidationIssue(
+            check_type=self.CHECK_TYPE,
+            row_number=row_number,
+            columns=list(self._condition) + [column],
+            message=message,
+        )

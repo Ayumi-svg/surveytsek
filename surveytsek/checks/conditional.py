@@ -1,3 +1,105 @@
 # Author: Ashley Vallejos
 # Purpose: Detects logically inconsistent responses across related survey columns based on researcher-defined rules.
 # Example: Employment survey.
+
+"""ConditionalConsistencyCheck: finds answers that contradict each other."""
+
+from surveytsek.checks.base import BaseCheck
+from surveytsek.dataset import SurveyDataset
+from surveytsek.issues import ValidationIssue
+
+
+class ConditionalConsistencyCheck(BaseCheck):
+    """Finds rows where related answers across two or more columns contradict.
+
+    It works like an if-then rule:
+      * condition: the columns and answers that make the rule apply (ALL must match)
+      * forbidden: answers that must NOT appear in other columns when it applies
+      * required:  the only answers allowed in other columns when it applies
+
+    Example: if currently_employed is 'No', employment_status must not be
+    'Full-time'. Answers are compared exactly (no ranges like age < 18).
+    Missing answers are skipped, because MissingValueCheck reports those.
+    """
+
+    CHECK_TYPE = "conditional_consistency"
+
+    def __init__(self, condition: dict, forbidden: dict = None,
+                 required: dict = None, case_sensitive: bool = True):
+        """Save the rule.
+
+        Each of condition, forbidden and required is a dict like
+        {"column": ["answer1", "answer2"]}. At least one of forbidden or
+        required is needed, and no column may be used in two of the three.
+        Raises ValueError if the rule is incomplete or badly formed.
+        """
+        if not isinstance(case_sensitive, bool):
+            raise ValueError("case_sensitive must be True or False")
+
+        self._condition = self._clean_rule(condition, "condition")
+        self._forbidden = self._clean_rule(forbidden or {}, "forbidden", allow_empty=True)
+        self._required = self._clean_rule(required or {}, "required", allow_empty=True)
+
+        if not self._forbidden and not self._required:
+            raise ValueError("give at least one of forbidden or required")
+
+        used = list(self._condition) + list(self._forbidden) + list(self._required)
+        if len(used) != len(set(used)):
+            raise ValueError("a column can only be used once across condition, forbidden and required")
+
+        self._case_sensitive = case_sensitive
+        self._condition_match = self._normalise(self._condition)
+        self._forbidden_match = self._normalise(self._forbidden)
+        self._required_match = self._normalise(self._required)
+
+    # ---- read-only properties (they give copies, so the originals stay safe) ----
+    @property
+    def condition(self) -> dict:
+        """The columns and answers that make the rule apply."""
+        return {column: list(values) for column, values in self._condition.items()}
+
+    @property
+    def forbidden(self) -> dict:
+        """The answers that must not appear when the rule applies."""
+        return {column: list(values) for column, values in self._forbidden.items()}
+
+    @property
+    def required(self) -> dict:
+        """The only answers allowed when the rule applies."""
+        return {column: list(values) for column, values in self._required.items()}
+
+    @property
+    def case_sensitive(self) -> bool:
+        """True if 'No' and 'no' are treated as different answers."""
+        return self._case_sensitive
+
+    # ---- private helpers ----
+    @staticmethod
+    def _clean_rule(rule, name: str, allow_empty: bool = False) -> dict:
+        """Check one part of the rule and return a clean copy of it.
+
+        Raises ValueError unless rule is a dict of column name -> non-empty
+        list, tuple or set of answers.
+        """
+        if not isinstance(rule, dict):
+            raise ValueError(f"{name} must be a dict like {{'column': ['answer']}}")
+        if not rule and not allow_empty:
+            raise ValueError(f"{name} cannot be empty")
+
+        clean = {}
+        for column, values in rule.items():
+            if not isinstance(column, str) or not column.strip():
+                raise ValueError(f"{name}: column names must be non-empty strings")
+            if not isinstance(values, (list, tuple, set)) or len(values) == 0:
+                raise ValueError(f"{name}: answers for '{column}' must be a non-empty list")
+            ordered = sorted(values, key=str) if isinstance(values, set) else list(values)
+            clean[column] = ordered
+        return clean
+
+    def _norm(self, value):
+        """Make an answer ready for comparing (lowercase text if not case sensitive)."""
+        return value if self._case_sensitive else str(value).lower()
+
+    def _normalise(self, rule: dict) -> dict:
+        """Return the rule with every answer made ready for comparing."""
+        return {column: [self._norm(v) for v in values] for column, values in rule.items()}

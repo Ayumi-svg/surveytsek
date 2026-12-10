@@ -2,8 +2,6 @@
 # Purpose: Detects logically inconsistent responses across related survey columns based on researcher-defined rules.
 # Example: Employment survey.
 
-"""ConditionalConsistencyCheck: finds answers that contradict each other."""
-
 from surveytsek.checks.base import BaseCheck
 from surveytsek.dataset import SurveyDataset
 from surveytsek.issues import ValidationIssue

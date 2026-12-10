@@ -10,6 +10,8 @@ from surveytsek.checks.missing import MissingValueCheck
 from surveytsek.checks.duplicates import DuplicateResponseCheck
 from surveytsek.checks.rating import RatingRangeCheck
 from surveytsek.checks.choices import AllowedChoiceCheck
+from surveytsek.checks.conditional import ConditionalConsistencyCheck
+from surveytsek.checks.pattern_format import PatternFormatCheck
 
 __all__ = [
     "BaseCheck",
@@ -17,4 +19,6 @@ __all__ = [
     "DuplicateResponseCheck",
     "RatingRangeCheck",
     "AllowedChoiceCheck",
+    "ConditionalConsistencyCheck",
+    "PatternFormatCheck",
 ]

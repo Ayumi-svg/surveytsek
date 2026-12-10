@@ -2,6 +2,10 @@
 # Purpose: Detects logically inconsistent responses across related survey columns based on researcher-defined rules.
 # Example: Employment survey.
 
+"""ConditionalConsistencyCheck: finds answers that contradict each other."""
+
+import pandas as pd
+
 from surveytsek.checks.base import BaseCheck
 from surveytsek.dataset import SurveyDataset
 from surveytsek.issues import ValidationIssue
@@ -94,6 +98,15 @@ class ConditionalConsistencyCheck(BaseCheck):
             clean[column] = ordered
         return clean
 
+    @staticmethod
+    def _is_missing(value) -> bool:
+        """Return True if the value is NaN/None, or text that is empty or only spaces."""
+        if not pd.api.types.is_scalar(value):
+            return False
+        if pd.isna(value):
+            return True
+        return isinstance(value, str) and value.strip() == ""
+
     def _norm(self, value):
         """Make an answer ready for comparing (lowercase text if not case sensitive)."""
         return value if self._case_sensitive else str(value).lower()
@@ -111,7 +124,9 @@ class ConditionalConsistencyCheck(BaseCheck):
         """
         data = dataset.get_data()
         every_column = list(self._condition) + list(self._forbidden) + list(self._required)
-        self._require_columns(data, every_column)
+        unknown = [column for column in every_column if column not in data.columns]
+        if unknown:
+            raise ValueError(f"column(s) not found in dataset: {unknown}")
 
         issues = []
         for row_number, row in enumerate(data.to_dict("records"), start=1):

@@ -33,10 +33,7 @@ class TestSurveyAuditor(unittest.TestCase):
 
     def setUp(self):
         """Will prepare a sample dataset and auditor."""
-        data = pd.DataFrame({
-            "respondent_id": ["R001", "R002", "R003"],
-            "rating": [5, 4, 3]
-        })
+        data = pd.DataFrame({"respondent_id": ["R001", "R002", "R003"], "rating": [5, 4, 3]})
 
         self.dataset = SurveyDataset(data)
         self.auditor = SurveyAuditor()
@@ -53,13 +50,9 @@ class TestSurveyAuditor(unittest.TestCase):
 
     def test_runs_multiple_checks(self):
         """This should also verify that multiple checks are executed and combined."""
-        issue1 = ValidationIssue(
-            "fake_check", 1, ["rating"], "First sample issue"
-        )
+        issue1 = ValidationIssue("fake_check", 1, ["rating"], "First sample issue")
 
-        issue2 = ValidationIssue(
-            "fake_check", 2, ["rating"], "Second sample issue"
-        )
+        issue2 = ValidationIssue("fake_check", 2, ["rating"], "Second sample issue")
 
         check1 = FakeCheck([issue1])
         check2 = FakeCheck([issue2])

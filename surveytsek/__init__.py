@@ -9,9 +9,7 @@ from .auditor import SurveyAuditor
 
 __version__ = "0.1.0"
 
-__all__ = [
-    "SurveyDataset",
+__all__ = ["SurveyDataset",
     "ValidationIssue",
     "AuditReport",
-    "SurveyAuditor",
-]
+    "SurveyAuditor"]

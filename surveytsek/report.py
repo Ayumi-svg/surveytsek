@@ -36,6 +36,10 @@ class AuditReport:
         self._total_rows = total_rows
         self._checks_run = checks_run
 
+    def get_issues(self) -> list[ValidationIssue]:
+        """Return a copy of our detected issues for export or review."""
+        return self._issues.copy()
+
     def get_issue_count(self) -> int:
         """Return how many validation issues were recorded."""
         return len(self._issues)

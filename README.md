@@ -1,3 +1,11 @@
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/Ayumi-svg/surveytsek/main/assets/SurveyTsek Logo.svg"
+    alt="SurveyTsek Banner"
+    width="90%"
+  />
+</p>
+
 # SurveyTsek
 
 **SurveyTsek** is an object-oriented Python library for survey data validation and quality auditing. It helps students, researchers, and other users identify missing responses, duplicate records, invalid ratings, unexpected choices, incorrect text formats, and inconsistent (contradicting) answers across survey questions.

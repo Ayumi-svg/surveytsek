@@ -117,11 +117,7 @@ def export_highlighted_excel(dataset: SurveyDataset,
         excel_row = issue.row_number + 1
         next_row = issues_sheet.max_row + 1
 
-        details = [issue.row_number,
-            excel_row,
-            issue.check_type,
-            ", ".join(issue.columns),
-            issue.message]
+        details = [issue.row_number, excel_row, issue.check_type, ", ".join(issue.columns), issue.message]
 
         for col, value in enumerate(details, start=1):
             _write_value(issues_sheet.cell(next_row, col), value)
@@ -141,9 +137,7 @@ def export_highlighted_excel(dataset: SurveyDataset,
     survey_widths = []
 
     for col_index, header in enumerate(headers):
-        examples = [
-            len(str(value))
-            for value in frame.iloc[:50, col_index]
+        examples = [len(str(value)) for value in frame.iloc[:50, col_index]
             if not (pd.api.types.is_scalar(value) and pd.isna(value))]
 
         width = min(46, max(16, len(str(header)) + 3, max(examples, default=0) + 2))

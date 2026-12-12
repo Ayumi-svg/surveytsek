@@ -7,7 +7,7 @@ from .issues import ValidationIssue
 from .report import AuditReport
 from .auditor import SurveyAuditor
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = ["SurveyDataset",
     "ValidationIssue",

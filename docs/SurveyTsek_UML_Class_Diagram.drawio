@@ -1,0 +1,258 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="surveytsek-uml-11" name="SurveyTsek UML">
+    <mxGraphModel dx="3640" dy="2420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2420" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="SurveyDataset" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F8FE;strokeColor=#4F83CC;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="215" width="400" x="60" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyDataset_header" parent="SurveyDataset" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEBFA;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="SurveyDataset" vertex="1">
+          <mxGeometry height="45" width="398" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyDataset_divider1" parent="SurveyDataset" style="rounded=0;fillColor=#4F83CC;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="398" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyDataset_attributes" parent="SurveyDataset" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="− _data: pandas.DataFrame" vertex="1">
+          <mxGeometry height="30" width="398" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyDataset_divider2" parent="SurveyDataset" style="rounded=0;fillColor=#4F83CC;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="398" x="1" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyDataset_methods" parent="SurveyDataset" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ get_data() → DataFrame&#xa;+ get_columns() → list[str]&#xa;+ __len__() → int" vertex="1">
+          <mxGeometry height="118" width="398" x="1" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyAuditor" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F2FBF9;strokeColor=#159A8C;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="215" width="420" x="990" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyAuditor_header" parent="SurveyAuditor" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#CDEFE9;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="SurveyAuditor" vertex="1">
+          <mxGeometry height="45" width="418" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyAuditor_divider1" parent="SurveyAuditor" style="rounded=0;fillColor=#159A8C;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="418" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyAuditor_attributes" parent="SurveyAuditor" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="− _checks: list[BaseCheck]" vertex="1">
+          <mxGeometry height="30" width="418" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyAuditor_divider2" parent="SurveyAuditor" style="rounded=0;fillColor=#159A8C;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="418" x="1" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="SurveyAuditor_methods" parent="SurveyAuditor" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ add_check(check: BaseCheck) → None&#xa;+ run_audit(dataset: SurveyDataset) → AuditReport" vertex="1">
+          <mxGeometry height="118" width="418" x="1" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditReport" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFCF1;strokeColor=#C79616;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="260" width="400" x="1940" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditReport_header" parent="AuditReport" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F8E6B5;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="AuditReport" vertex="1">
+          <mxGeometry height="45" width="398" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditReport_divider1" parent="AuditReport" style="rounded=0;fillColor=#C79616;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="398" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditReport_attributes" parent="AuditReport" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="− _issues: list[ValidationIssue]&#xa;− _total_rows: int&#xa;− _checks_run: int" vertex="1">
+          <mxGeometry height="74" width="398" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditReport_divider2" parent="AuditReport" style="rounded=0;fillColor=#C79616;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="398" x="1" y="129" as="geometry" />
+        </mxCell>
+        <mxCell id="AuditReport_methods" parent="AuditReport" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ get_issues() → list[ValidationIssue]&#xa;+ get_issue_count() → int&#xa;+ get_summary() → str&#xa;+ __repr__() → str" vertex="1">
+          <mxGeometry height="119" width="398" x="1" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F8F5FD;strokeColor=#8064B0;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="165" width="420" x="990" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseCheck_header" parent="BaseCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E6DDF6;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#1F2937;spacing=4;" value="«abstract»&#xa;BaseCheck" vertex="1">
+          <mxGeometry height="53" width="418" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseCheck_divider1" parent="BaseCheck" style="rounded=0;fillColor=#8064B0;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="418" x="1" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseCheck_methods" parent="BaseCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ validate(dataset: SurveyDataset)&#xa;→ list[ValidationIssue] {abstract}" vertex="1">
+          <mxGeometry height="98" width="418" x="1" y="61" as="geometry" />
+        </mxCell>
+        <mxCell id="ValidationIssue" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF7F7;strokeColor=#D66A75;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="220" width="400" x="1940" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="ValidationIssue_header" parent="ValidationIssue" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F9DDE0;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="ValidationIssue" vertex="1">
+          <mxGeometry height="45" width="398" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ValidationIssue_divider1" parent="ValidationIssue" style="rounded=0;fillColor=#D66A75;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="398" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="ValidationIssue_attributes" parent="ValidationIssue" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ check_type: str&#xa;+ row_number: int&#xa;+ columns: list[str]&#xa;+ message: str" vertex="1">
+          <mxGeometry height="96" width="398" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ValidationIssue_divider2" parent="ValidationIssue" style="rounded=0;fillColor=#D66A75;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="398" x="1" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="ValidationIssue_methods" parent="ValidationIssue" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __str__() → str" vertex="1">
+          <mxGeometry height="57" width="398" x="1" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="MissingValueCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F5FBF6;strokeColor=#4B9562;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="220" width="360" x="45" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="MissingValueCheck_header" parent="MissingValueCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEFE1;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="MissingValueCheck" vertex="1">
+          <mxGeometry height="45" width="358" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MissingValueCheck_divider1" parent="MissingValueCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="MissingValueCheck_attributes" parent="MissingValueCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ columns: list[str] {read-only}" vertex="1">
+          <mxGeometry height="30" width="358" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="MissingValueCheck_divider2" parent="MissingValueCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="MissingValueCheck_methods" parent="MissingValueCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __init__(columns)&#xa;+ validate(dataset) → list[ValidationIssue]" vertex="1">
+          <mxGeometry height="123" width="358" x="1" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="DuplicateResponseCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F5FBF6;strokeColor=#4B9562;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="220" width="360" x="435" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="DuplicateResponseCheck_header" parent="DuplicateResponseCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEFE1;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="DuplicateResponseCheck" vertex="1">
+          <mxGeometry height="45" width="358" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DuplicateResponseCheck_divider1" parent="DuplicateResponseCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="DuplicateResponseCheck_attributes" parent="DuplicateResponseCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ key_columns: list[str] {read-only}" vertex="1">
+          <mxGeometry height="30" width="358" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="DuplicateResponseCheck_divider2" parent="DuplicateResponseCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="DuplicateResponseCheck_methods" parent="DuplicateResponseCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __init__(key_columns)&#xa;+ validate(dataset) → list[ValidationIssue]" vertex="1">
+          <mxGeometry height="123" width="358" x="1" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="RatingRangeCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F5FBF6;strokeColor=#4B9562;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="250" width="360" x="825" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="RatingRangeCheck_header" parent="RatingRangeCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEFE1;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="RatingRangeCheck" vertex="1">
+          <mxGeometry height="45" width="358" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="RatingRangeCheck_divider1" parent="RatingRangeCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="RatingRangeCheck_attributes" parent="RatingRangeCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ column: str&#xa;+ min_value: float&#xa;+ max_value: float&#xa;+ allow_decimals: bool" vertex="1">
+          <mxGeometry height="96" width="358" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="RatingRangeCheck_divider2" parent="RatingRangeCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="RatingRangeCheck_methods" parent="RatingRangeCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __init__(column, min_value, max_value,&#xa;allow_decimals=True)&#xa;+ validate(dataset) → list[ValidationIssue]" vertex="1">
+          <mxGeometry height="87" width="358" x="1" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="AllowedChoiceCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F5FBF6;strokeColor=#4B9562;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="250" width="360" x="1215" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="AllowedChoiceCheck_header" parent="AllowedChoiceCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEFE1;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="AllowedChoiceCheck" vertex="1">
+          <mxGeometry height="45" width="358" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AllowedChoiceCheck_divider1" parent="AllowedChoiceCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="AllowedChoiceCheck_attributes" parent="AllowedChoiceCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ column: str&#xa;+ allowed_values: set&#xa;+ case_sensitive: bool" vertex="1">
+          <mxGeometry height="74" width="358" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="AllowedChoiceCheck_divider2" parent="AllowedChoiceCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="129" as="geometry" />
+        </mxCell>
+        <mxCell id="AllowedChoiceCheck_methods" parent="AllowedChoiceCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __init__(column, allowed_values,&#xa;case_sensitive=True)&#xa;+ validate(dataset) → list[ValidationIssue]" vertex="1">
+          <mxGeometry height="109" width="358" x="1" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="PatternFormatCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F5FBF6;strokeColor=#4B9562;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="250" width="360" x="1605" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="PatternFormatCheck_header" parent="PatternFormatCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEFE1;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1F2937;spacing=4;" value="PatternFormatCheck" vertex="1">
+          <mxGeometry height="45" width="358" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PatternFormatCheck_divider1" parent="PatternFormatCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="PatternFormatCheck_attributes" parent="PatternFormatCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ column: str {read-only}&#xa;+ pattern: str {read-only}" vertex="1">
+          <mxGeometry height="52" width="358" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="PatternFormatCheck_divider2" parent="PatternFormatCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="107" as="geometry" />
+        </mxCell>
+        <mxCell id="PatternFormatCheck_methods" parent="PatternFormatCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __init__(column, pattern)&#xa;+ validate(dataset) → list[ValidationIssue]" vertex="1">
+          <mxGeometry height="131" width="358" x="1" y="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ConditionalConsistencyCheck" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F5FBF6;strokeColor=#4B9562;strokeWidth=2;fontColor=#1F2937;resizable=1;" value="" vertex="1">
+          <mxGeometry height="275" width="360" x="1995" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="ConditionalConsistencyCheck_header" parent="ConditionalConsistencyCheck" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DCEFE1;strokeColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#1F2937;spacing=4;" value="ConditionalConsistencyCheck" vertex="1">
+          <mxGeometry height="45" width="358" x="1" y="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ConditionalConsistencyCheck_divider1" parent="ConditionalConsistencyCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="ConditionalConsistencyCheck_attributes" parent="ConditionalConsistencyCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=4;" value="+ condition: dict {read-only}&#xa;+ forbidden: dict {read-only}&#xa;+ required: dict {read-only}&#xa;+ case_sensitive: bool {read-only}" vertex="1">
+          <mxGeometry height="96" width="358" x="1" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ConditionalConsistencyCheck_divider2" parent="ConditionalConsistencyCheck" style="rounded=0;fillColor=#4B9562;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="358" x="1" y="151" as="geometry" />
+        </mxCell>
+        <mxCell id="ConditionalConsistencyCheck_methods" parent="ConditionalConsistencyCheck" style="text;html=0;whiteSpace=wrap;overflow=fill;fillColor=none;strokeColor=none;align=left;verticalAlign=top;fontFamily=Arial;fontSize=15;fontColor=#334155;spacingLeft=12;spacingTop=3;" value="+ __init__(condition, forbidden=None,&#xa;required=None, case_sensitive=True)&#xa;+ validate(dataset) → list[ValidationIssue]" vertex="1">
+          <mxGeometry height="112" width="358" x="1" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_audits" edge="1" parent="1" source="SurveyAuditor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#64748B;endArrow=open;endFill=0;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="SurveyDataset" value="audits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_creates" edge="1" parent="1" source="SurveyAuditor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#64748B;endArrow=open;endFill=0;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="AuditReport_attributes" value="creates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agg_auditor_base" edge="1" parent="1" source="SurveyAuditor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;startArrow=diamond;startFill=0;endArrow=none;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="BaseCheck" value="manages 1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_report_issue" edge="1" parent="1" source="AuditReport" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;startArrow=diamond;startFill=0;endArrow=none;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="ValidationIssue" value="contains 1 to 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_point_0" parent="1" style="ellipse;opacity=0;fillOpacity=0;strokeOpacity=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="225" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_point_1" parent="1" style="ellipse;opacity=0;fillOpacity=0;strokeOpacity=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="615" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_point_2" parent="1" style="ellipse;opacity=0;fillOpacity=0;strokeOpacity=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1005" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_point_3" parent="1" style="ellipse;opacity=0;fillOpacity=0;strokeOpacity=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1395" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_point_4" parent="1" style="ellipse;opacity=0;fillOpacity=0;strokeOpacity=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="1785" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_point_5" parent="1" style="ellipse;opacity=0;fillOpacity=0;strokeOpacity=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1" x="2175" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_branch_0" edge="1" parent="1" source="MissingValueCheck" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0.5;" target="gen_point_0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_branch_1" edge="1" parent="1" source="DuplicateResponseCheck" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0.5;" target="gen_point_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_branch_2" edge="1" parent="1" source="RatingRangeCheck" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0.5;" target="gen_point_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_branch_3" edge="1" parent="1" source="AllowedChoiceCheck" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0.5;" target="gen_point_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_branch_4" edge="1" parent="1" source="PatternFormatCheck" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0.5;" target="gen_point_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_branch_5" edge="1" parent="1" source="ConditionalConsistencyCheck" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0.5;" target="gen_point_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_bus" edge="1" parent="1" source="gen_point_0" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;startArrow=none;endArrow=none;" target="gen_point_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_parent" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8064B0;strokeWidth=2;endArrow=block;endFill=0;entryX=0.5;entryY=1;" target="BaseCheck" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="760.5" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -48,10 +48,8 @@ class SurveyAuditor:
             issues = check.validate(dataset)
             all_issues.extend(issues)
 
-        report = AuditReport(
-            issues=all_issues,
+        report = AuditReport(issues=all_issues,
             total_rows=len(dataset),
-            checks_run=len(self._checks)
-        )
+            checks_run=len(self._checks))
 
         return report

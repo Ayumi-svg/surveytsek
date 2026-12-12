@@ -1,25 +1,25 @@
-respondent_id,program,year_level,overall_satisfaction,would_recommend,preferred_learning_mode,feedback
-STU-001,BSIT,1st Year,5,Yes,Face-to-face,The hands-on activities helped me understand the lessons.
-STU-002,BSCS,2nd Year,4,Yes,Hybrid,The online materials were useful for reviewing.
-STU-003,BSIT,3rd Year,3,Maybe,Online,Some topics need more examples.
-STU-004,BSIS,1st Year,4,No,Face-to-face,The schedule was difficult to manage.
-STU-005,BSIT,4th Year,2,Yes,Hybrid,I would like more practical exercises.
-STU-006,BSCS,2nd Year,5,Yes,Online,The recorded lessons were convenient.
-STU-007,BSIT,2nd Year,6,Yes,Face-to-face,The class activities were engaging.
-STU-008,BSIS,3rd Year,,Yes,Hybrid,I skipped the rating question.
-STU-009,BSCS,1st Year,4,,Online,I was unsure whether to recommend the course.
-STU-010,BSIT,3rd Year,3,Sometimes,Face-to-face,"The course was okay, but the options did not fit my answer."
-STU-011,BSCS,4th Year,0,No,Hybrid,The course did not meet my expectations.
-STU-012,BSIT,2nd Year,Excellent,Yes,Online,I accidentally entered a word instead of a number.
-STU-013,BSIS,1st Year,5,Yes,,I forgot to select a learning mode.
-STU-014,BSCS,3rd Year,4,Maybe,Hybrid,The mix of online and in-person sessions worked well.
-STU-006,BSIT,4th Year,3,Yes,Online,I submitted the survey twice after the page refreshed.
-STU-016,BSIS,2nd Year,2,No,Face-to-face,More consultation time would be helpful.
-STU-017,BSIT,1st Year,5,yes,Hybrid,The instructor explained difficult topics clearly.
-STU-018,BSCS,3rd Year,4,Maybe,Online,The digital resources were easy to access.
-STU-019,BSIS,4th Year,1,No,Face-to-face,I had difficulty accessing some learning materials.
-STU-020,BSIT,2nd Year,4,Yes,Hybrid,Group activities improved my understanding.
-STU-021,BSCS,1st Year,3,Maybe,Online,The course workload was manageable.
-STU-014,BSIS,3rd Year,5,Yes,Hybrid,I submitted another response after correcting my first one.
-STU-023,BSIT,4th Year,2,No,Face-to-face,I prefer more guided practice sessions.
-STU-024,BSCS,2nd Year,4,Maybe,   ,I did not select a learning mode.
+respondent_id,program,year_level,currently_employed,employment_status,overall_satisfaction,would_recommend,preferred_learning_mode,feedback
+STU-001,BSIT,1st Year,No,Unemployed,5,Yes,Face-to-face,The hands-on activities helped me understand the lessons.
+STU-002,BSCS,2nd Year,Yes,Part-time,4,Yes,Hybrid,The online materials were useful for reviewing.
+STU-003,BSIT,3rd Year,No,Unemployed,3,Maybe,Online,Some topics need more examples.
+STU-004,BSIS,1st Year,Yes,Full-time,4,No,Face-to-face,The schedule was difficult to manage.
+STU-005,BSIT,4th Year,No,Full-time,2,Yes,Hybrid,I would like more practical exercises.
+STU-006,BSCS,2nd Year,Yes,Part-time,5,Yes,Online,The recorded lessons were convenient.
+STU-007,BSIT,2nd Year,No,Unemployed,6,Yes,Face-to-face,The class activities were engaging.
+STU-008,BSIS,3rd Year,Yes,Part-time,,Yes,Hybrid,I skipped the rating question.
+STU-009,BSCS,1st Year,No,Unemployed,4,,Online,I was unsure whether to recommend the course.
+STU-010,BSIT,3rd Year,Yes,Full-time,3,Sometimes,Face-to-face,"The course was okay, but the options did not fit my answer."
+STU-011,BSCS,4th Year,No,Unemployed,0,No,Hybrid,The course did not meet my expectations.
+STU-012,BSIT,2nd Year,Yes,Part-time,Excellent,Yes,Online,I accidentally entered a word instead of a number.
+STU-013,BSIS,1st Year,No,Unemployed,5,Yes,,I forgot to select a learning mode.
+STU-014,BSCS,3rd Year,Yes,Part-time,4,Maybe,Hybrid,The mix of online and in-person sessions worked well.
+STU-006,BSIT,4th Year,Yes,Part-time,3,Yes,Online,I submitted the survey twice after the page refreshed.
+STU-016,BSIS,2nd Year,No,Unemployed,2,No,Face-to-face,More consultation time would be helpful.
+STU-017,BSIT,1st Year,Yes,Part-time,5,yes,Hybrid,The instructor explained difficult topics clearly.
+STU-018,BSCS,3rd Year,No,Unemployed,4,Maybe,Online,The digital resources were easy to access.
+STU-019,BSIS,4th Year,No,Unemployed,1,No,Face-to-face,I had difficulty accessing some learning materials.
+STU020,BSIT,2nd Year,Yes,Part-time,4,Yes,Hybrid,Group activities improved my understanding.
+STU-021,BSCS,1st Year,No,Part-time,3,Maybe,Online,The course workload was manageable.
+STU-014,BSIS,3rd Year,Yes,Part-time,5,Yes,Hybrid,I submitted another response after correcting my first one.
+STU-23,BSIT,4th Year,No,Unemployed,2,No,Face-to-face,I prefer more guided practice sessions.
+STU-024,BSCS,2nd Year,Yes,Part-time,4,Maybe,   ,I did not select a learning mode.

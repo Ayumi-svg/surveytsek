@@ -1,2 +1,3 @@
 # SurveyTsek's required dependencies
 pandas>=1.5
+openpyxl>=3.1

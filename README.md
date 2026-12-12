@@ -1,194 +1,248 @@
 # SurveyTsek
 
-**SurveyTsek** is an object-oriented Python library for survey data validation and quality auditing. It helps identify common data quality issues, such as missing responses, duplicate entries, invalid ratings, and answers outside permitted choices.
+**SurveyTsek** is an object-oriented Python library for survey data validation and quality auditing. It helps students, researchers, and other users identify missing responses, duplicate records, invalid ratings, unexpected choices, incorrect text formats, and inconsistent (contradicting) answers across survey questions.
 
-Instead of automatically modifying the original dataset, SurveyTsek generates an audit report that allows users to review detected issues before deciding what corrections are necessary.
+Instead of automatically deleting or correcting the responses, SurveyTsek will report the detected issues while preserving the original dataset. Users can review the results in a text summary or optionally export a highlighted Excel report.
 
 ## Overview
 
-SurveyTsek was developed as a practical tool for students, researchers, and other users who work with survey data. It provides reusable validation checks that help identify potential data quality problems before conducting further analysis.
+SurveyTsek provides reusable validation checks that can be configured for different survey datasets. Users choose which checks to run and what rules those checks should follow. The library then combines the findings into an `AuditReport`.
 
-The library focuses on detecting and reporting issues while preserving the original survey dataset.
+It is designed to help users inspect survey data **before proceeding with analysis**, without making corrections on their behalf.
 
 ## Features
 
-**(1) Missing Value Detection** – Identifies unanswered questions, empty cells, and whitespace-only responses.
+**(1) Missing Value Detection** – Identifies missing, empty, and whitespace-only responses in selected columns.
 
-**(2) Duplicate Response Detection** – Identifies repeated responses based on selected respondent identifiers or key columns.
+**(2) Duplicate Response Detection** – Detects duplicate records based on a respondent ID or other selected key columns.
 
-**(3) Rating Range Validation** – Checks whether numerical ratings fall within a specified range and follow configured decimal rules.
+**(3) Rating Range Validation** – Checks numerical responses against a configured minimum, maximum, and decimal rule.
 
-**(4) Allowed Choice Validation** – Identifies categorical responses that do not match the permitted choices.
+**(4) Allowed Choice Validation** – Flags answers that are not included in the permitted choices for a question.
 
-**(5) Audit Report Generation** – Summarizes detected issues and provides details about affected rows and columns.
+**(5) Pattern Format Validation** – Uses a user-defined regular expression (regex) to check text formats, such as student IDs or reference numbers.
 
-**(6) Dataset Preservation** – Keeps the original survey data unchanged during validation.
+**(6) Conditional Consistency Validation** – Detects contradictory answers across related questions using user-defined conditions and required or forbidden answers.
+
+**(7) Audit Report Generation** – Summarizes the number and types of issues found, including affected survey rows, columns, and explanations.
+
+**(8) Highlighted Excel Export** – Optionally saves an `.xlsx` workbook with flagged responses highlighted in color and a separate worksheet listing the audit findings.
+
+**(9) Dataset Preservation** – Validates responses without altering the original survey dataset.
 
 ## Object-Oriented Design
 
-SurveyTsek applies the following object-oriented programming principles:
+SurveyTsek demonstrates the following OOP concepts:
 
-- **Encapsulation** – Protects the stored survey dataset through controlled access and independent copies.
-- **Abstraction** – Uses the abstract `BaseCheck` class to establish a common validation interface.
-- **Inheritance** – Allows the four validation classes to inherit from `BaseCheck`.
-- **Polymorphism** – Enables `SurveyAuditor` to execute different validation checks through their shared `validate()` method.
+- **Encapsulation** – `SurveyDataset` stores a private copy of the DataFrame and returns copies through `get_data()`. Validation classes also maintain their own configuration.
+- **Abstraction** – The abstract `BaseCheck` class defines the common `validate()` interface.
+- **Inheritance** – All six validation check classes inherit from `BaseCheck`.
+- **Polymorphism** – `SurveyAuditor` executes different check objects through the same `validate()` method.
+- **Composition** – `SurveyAuditor` maintains a collection of validation checks, while `AuditReport` stores the detected `ValidationIssue` objects.
+- **Dunder Methods** – The library includes methods such as `__len__()`, `__str__()`, and `__repr__()` for convenient object behavior.
+
+The project currently contains **11 classes**: four core classes, one abstract base class, and six validation check classes. 
+Also, to note, the Excel exporter is a separate function, and not an additional class.
 
 ## UML Class Diagram
 
-![SurveyTsek UML Class Diagram](docs/surveytsek%20UML%20Diagram.png)
+This diagram shows SurveyTsek's 11 classes and their relationships.
+
+![SurveyTsek UML Class Diagram](docs/SurveyTsek_UML_Class_Diagram.svg)
+
+The editable diagram is available in [`docs/SurveyTsek_UML_Class_Diagram.drawio`](docs/SurveyTsek_UML_Class_Diagram.drawio).
 
 ## Project Structure
 
 ```text
 SurveyTsek/
-│
 ├── surveytsek/
 │   ├── __init__.py
 │   ├── auditor.py
 │   ├── dataset.py
+│   ├── export.py
 │   ├── issues.py
 │   ├── report.py
-│   │
 │   └── checks/
 │       ├── __init__.py
 │       ├── base.py
 │       ├── missing.py
 │       ├── duplicates.py
 │       ├── rating.py
-│       └── choices.py
-│
+│       ├── choices.py
+│       ├── pattern_format.py
+│       └── conditional.py
 ├── examples/
 │   └── sample_survey.csv
-│
 ├── docs/
-│   ├── surveytsek UML Diagram.png
-│   └── surveytsek UML Diagram.mmd
-│
+│   ├── SurveyTsek_UML_Class_Diagram.drawio
+│   └── SurveyTsek_UML_Class_Diagram.svg
 ├── tests/
 │   ├── test_auditor.py
 │   ├── test_choices.py
+│   ├── test_conditional.py
 │   ├── test_dataset.py
 │   ├── test_duplicates.py
+│   ├── test_export.py
 │   ├── test_issues.py
 │   ├── test_missing.py
+│   ├── test_pattern_format.py
 │   ├── test_rating.py
 │   └── test_report.py
-│
+├── .gitignore
 ├── demo.py
+├── LICENSE
+├── pyproject.toml
 ├── README.md
 ├── requirements.txt
-├── setup.py
-└── LICENSE
+└── setup.py
 ```
+
+The `output/` folder is created when `demo.py` exports its Excel report. It is ignored by Git because it contains generated files.
 
 ## Installation
 
-**Requirements:**
-- Python 3.10 or newer
-- pandas
+**Requirements:** Python 3.10 or newer. SurveyTsek uses `pandas` and `openpyxl`, which are installed as package dependencies.
 
-Clone the repository:
+### Install from PyPI (after publication)
+
+Once SurveyTsek has been published to PyPI, users can install it in their own Python environment:
+
+```bash
+python -m pip install surveytsek
+```
+
+Users **do not need to clone this repository** to use an installed library.
+
+### Install from the GitHub repository (development)
 
 ```bash
 git clone https://github.com/Ayumi-svg/surveytsek.git
 cd surveytsek
+python -m pip install -e .
 ```
 
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Install SurveyTsek in editable mode:
-
-```bash
-pip install -e .
-```
+The editable installation makes local source-code changes available in the installed package. To install the listed development dependencies separately, use `python -m pip install -r requirements.txt`.
 
 ## Basic Usage
 
-The following example demonstrates how to load a survey dataset, initialize the auditor, register a validation check, and generate an audit report.
+The example below uses the included sample survey. For your own research, replace the CSV path and configure the checks for your dataset's column names and rules.
 
 ```python
 import pandas as pd
 
-from surveytsek import SurveyDataset, SurveyAuditor
-from surveytsek.checks import MissingValueCheck
+from surveytsek import SurveyAuditor, SurveyDataset
+from surveytsek.checks import (
+    AllowedChoiceCheck,
+    ConditionalConsistencyCheck,
+    DuplicateResponseCheck,
+    MissingValueCheck,
+    PatternFormatCheck,
+    RatingRangeCheck,
+)
 
-# Load the survey dataset.
-data = pd.read_csv("examples/sample_survey.csv")
+# 1. Load survey
+data = pd.read_csv("examples/sample_survey.csv", dtype={"respondent_id": str})
 dataset = SurveyDataset(data)
 
-# Initialize the auditor and register a check.
+# 2. Create the auditor and register six checks
 auditor = SurveyAuditor()
-auditor.add_check(MissingValueCheck(["overall_satisfaction"]))
+auditor.add_check(MissingValueCheck([
+    "overall_satisfaction", "would_recommend", "preferred_learning_mode"
+]))
+auditor.add_check(DuplicateResponseCheck(["respondent_id"]))
+auditor.add_check(RatingRangeCheck("overall_satisfaction", 1, 5, allow_decimals=False))
+auditor.add_check(AllowedChoiceCheck(
+    "would_recommend", ["Yes", "No", "Maybe"], case_sensitive=False
+))
+auditor.add_check(PatternFormatCheck("respondent_id", r"STU-\d{3}"))
+auditor.add_check(ConditionalConsistencyCheck(
+    condition={"currently_employed": ["No"]},
+    forbidden={"employment_status": ["Full-time", "Part-time"]},
+    case_sensitive=False,
+))
 
-# Run the audit and display the results.
+# 3. Run the audit and display the summary
 report = auditor.run_audit(dataset)
 print(report.get_summary())
 ```
 
-For a demonstration of all four available validation checks, see `demo.py`.
+**The checks are configurable.** For example, an ID format consisting of exactly 10 digits can be validated with `PatternFormatCheck("respondent_id", r"[0-9]{10}")`. You can also register more than one instance of a check to apply different rules.
+
+## Optional Excel Audit Export
+
+After generating an `AuditReport`, users can export the results to their preferred folder:
+
+```python
+from surveytsek.export import export_highlighted_excel
+
+# Saves the report in a folder within the current working directory
+export_highlighted_excel(dataset, report, "reports/survey_audit.xlsx")
+```
+
+The exporter creates the destination folder if it does not exist and saves an Excel workbook containing tabs, such as:
+
+- **Survey Data** – A copy of the responses, with detected problem cells highlighted in light red.
+- **Audit Issues** – A table with survey row numbers, Excel row numbers, check types, affected columns, and explanations.
+
+Excel export is **optional**. Users can still access the text summary with `report.get_summary()` or retrieve issue objects through `report.get_issues()`. The source CSV and original `SurveyDataset` remain unchanged.
+
+**Note:** Exporting again to the same filename replaces that output file. Close the workbook in Excel before running the export again if Windows is preventing it from being overwritten.
 
 ## Sample Dataset and Demonstration
 
-SurveyTsek includes a sample dataset named `sample_survey.csv`, containing 24 fictional responses from a **Student Learning Experience and Course Feedback Survey**.
+The included `examples/sample_survey.csv` contains **24 fictional responses** to a *Student Learning Experience and Course Feedback Survey*. It includes intentional issues involving missing responses, duplicate IDs, out-of-range ratings, unexpected choices, incorrect ID formats, and inconsistent employment answers.
 
-The dataset represents a university feedback survey about students' course satisfaction, recommendation preferences, and preferred learning modes.
-
-It includes intentional data quality issues to demonstrate the library's validation capabilities, such as:
-
-- Missing or unanswered responses
-- Duplicate respondent identifiers
-- Ratings outside the permitted range
-- Invalid categorical choices
-
-To run the demonstration:
+Run the complete demonstration from the repository's root folder:
 
 ```bash
 python demo.py
 ```
 
-The script loads the sample dataset, executes all four validation checks, and displays the generated audit report.
+For the current sample dataset, the demo performs **six checks** and reports **16 intentional data-quality issues**. It displays the summary in the terminal and creates `output/survey_audit.xlsx` with highlighted findings.
+
+The number of issues reflects problems intentionally included in the sample data; it does not mean the software tests failed.
 
 ## Testing
 
-SurveyTsek uses Python's built-in `unittest` framework for testing its classes and validation functionality.
+SurveyTsek uses Python's built-in `unittest` framework to test its classes, validation rules, error handling, and Excel export.
 
-To run all unit tests:
-
-```bash
-python -m unittest discover -s tests -p "test_*.py" -v
-```
-
-To run an individual test file (let's say, for test_missing.py):
+Run all tests from the repository root:
 
 ```bash
-python -m unittest discover -s tests -p "test_missing.py" -v
+python -m unittest discover -s tests -v
 ```
+
+Run an individual test file, for example:
+
+```bash
+python -m unittest discover -s tests -p "test_export.py" -v
+```
+
+The current development snapshot has **88 passing unit tests**, including five tests for the Excel exporter.
+
 ## Development Workflow
 
-SurveyTsek uses a Git branching workflow consisting of two main shared branches and four individual development branches.
+The project uses `main` for the reviewed version and `develop` for integrating and testing changes before a release. Individual feature branches were also used during development.
 
-### Branch Structure
+| Branch | Contributor / Purpose |
+|---|---|
+| `main` | Reviewed, stable version of SurveyTsek |
+| `develop` | Shared integration branch for new features, tests, and documentation |
+| `aria-dataset-report` | Aria: dataset, issues, and report components |
+| `ashley-validation` | Ashley: original base, missing, and duplicate checks |
+| `patrick-rating-choices-v2` | Patrick: rating and allowed-choice checks |
+| `love-auditor` | Love: auditor and overall integration |
 
-| Branch | Assigned Member | Purpose |
-|---|---|---|
-| `main` | All contributors | Contains the stable and reviewed version of the project. |
-| `develop` | Project Leader | Serves as the central integration branch for combining, testing, and reviewing contributions before release. |
-| `aria-dataset-report` | Deligero | Development of dataset management, validation issues, and audit report components. |
-| `ashley-validation` | Vallejos | Development of the base validation interface, missing value detection, and duplicate response detection. |
-| `patrick-rating-choices-v2` | Cagampang | Development of rating range and allowed choice validation. |
-| `love-auditor` | Odarve | Development of the SurveyAuditor class, package integration, and related project components. |
+New changes are tested on `develop` before a Pull Request is created to merge them into `main`.
 
 ## Contributors
 
 | Member | Role and Contributions |
 |---|---|
-| **Love Odarve** | Project Leader; `SurveyAuditor`, integration, and package configuration |
+| **Love Odarve** | Project Leader; `SurveyAuditor`, package integration, demo, Excel exporter, tests, and documentation |
 | **Aria Deligero** | `SurveyDataset`, `ValidationIssue`, and `AuditReport` |
-| **Ashley Vallejos** | `BaseCheck`, `MissingValueCheck`, and `DuplicateResponseCheck` |
+| **Ashley Vallejos** | `BaseCheck`, `MissingValueCheck`, `DuplicateResponseCheck`, `PatternFormatCheck`, and `ConditionalConsistencyCheck` |
 | **Patrick Cagampang** | `RatingRangeCheck` and `AllowedChoiceCheck` |
 
 ## License
